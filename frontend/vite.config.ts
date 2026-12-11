@@ -72,7 +72,7 @@ export default defineConfig(({ command }) => ({
   server: {
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:8001',
+        target: process.env.VELXIO_BACKEND_URL || 'http://127.0.0.1:8001',
         changeOrigin: true,
       },
     },

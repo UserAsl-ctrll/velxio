@@ -14,6 +14,23 @@ import './LanguageSwitcher.css';
 const GITHUB_URL = 'https://github.com/davidmonterocrespo24/velxio';
 const DISCORD_URL = 'https://discord.gg/3mARjJrh4E';
 
+function somiReturnUrl(pathname: string, search: string): string | undefined {
+  if (!/^\/(?:[a-z-]+\/)?example\/[^/]+\/?$/.test(pathname) || new URLSearchParams(search).get('from') !== 'somi') {
+    return undefined;
+  }
+  const configured: string | undefined = import.meta.env.VITE_SOMI_LAB_URL;
+  if (!configured) return undefined;
+  try {
+    const url = new URL(configured);
+    if ((url.protocol === 'https:' || url.protocol === 'http:') && !url.username && !url.password) {
+      return url.href;
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
 interface AppHeaderProps {
   /** Editor variant: a File/Edit menu bar rendered next to the logo. When
    *  set, the marketing nav links (Home / Docs / Pricing / …) are hidden —
@@ -30,6 +47,7 @@ interface AppHeaderProps {
 
 export const AppHeader: React.FC<AppHeaderProps> = ({ editorMenu, editorToolbar }) => {
   const location = useLocation();
+  const somi = somiReturnUrl(location.pathname, location.search);
   const currentProject = useProjectStore((s) => s.currentProject);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
@@ -151,6 +169,11 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ editorMenu, editorToolbar 
               <span className="header-title">Velxio</span>
             </Link>
           </div>
+          {somi && (
+            <a href={somi} className="header-nav-link" aria-label="Volver a SOMI">
+              ← SOMI
+            </a>
+          )}
 
           {/* Main nav links (web only). The Tauri desktop build hides
               this nav and surfaces the equivalent actions via the

@@ -395,6 +395,15 @@ arduino-cli core install ATTinyCore:avr
 
 ## Documentation
 
+### SOMI lab links
+
+SOMI opens the built-in examples in the live editor through
+`/es/example/<exampleId>?from=somi`. For a self-hosted frontend, set
+`VITE_SOMI_LAB_URL` to the complete URL of the SOMI lab before building.
+Velxio then shows a return link in the editor when it was opened from SOMI.
+For local development, set `VELXIO_BACKEND_URL` to the backend origin if it
+uses a different port from the default.
+
 The user documentation lives at **[velxio.dev/docs](https://velxio.dev/docs/)** — getting started, every board and part, the circuit editor, programming in Arduino / MicroPython / ESP-IDF, WiFi and IoT, instruments, custom chips and the AI assistant, in 9 languages. Its source is the public [velxio/velxio_docs](https://github.com/velxio/velxio_docs) repository; corrections and new pages are welcome there.
 
 The `docs/` folder of this repository keeps the technical notes for contributors (emulator internals, QEMU bridges, MCP server, roadmap).

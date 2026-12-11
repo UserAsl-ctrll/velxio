@@ -370,6 +370,14 @@ export async function compileCode(
       return compileResultFromErrorBody(error.response.data);
     }
     console.error('Compilation request failed:', error);
+    // SOMI: el compilador corre en Docker en el PC del alumno. Sin respuesta,
+    // lo más probable es que no esté arrancado.
+    if (axios.isAxiosError(error) && !error.response) {
+      throw new Error(
+        'No llego al compilador de tu PC. Arráncalo con «docker compose -f docker-compose.somi.yml up -d» ' +
+          'en la carpeta de Velxio y vuelve a pulsar Compilar desde el navegador de ese mismo PC.',
+      );
+    }
     throw error instanceof Error
       ? error
       : new Error('No response from server. Is the backend running?');

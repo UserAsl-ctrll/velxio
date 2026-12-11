@@ -1,0 +1,15 @@
+# Compilador de Arduino para SOMI (solo backend: arduino-cli + núcleo AVR).
+# La interfaz está publicada en https://velxio.omkdevelopers.workers.dev y llama
+# a este servicio en http://localhost:8001 desde el navegador de este mismo PC.
+#
+#   docker compose -f docker-compose.somi.yml up -d --build   # arrancar (la 1.ª vez tarda unos minutos)
+#   docker compose -f docker-compose.somi.yml down            # parar
+services:
+  compilador:
+    build: ./backend
+    container_name: somi-compilador
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      - FRONTEND_URL=https://velxio.omkdevelopers.workers.dev
